@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>image-carousel</title>
+  <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: darkslategray;
+        height: 300px;
+    }
+    
+    .tracker {
+      width: 400px;       
+      height: 300px;      
+      overflow: hidden;
+      position: relative;
+      border: 2px solid black;
+      margin: 50px auto;
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel img {
+      width: 400px;
+      height: 300px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      position: absolute;
+      top: 50%;
+      font-size: 24px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+    }
+
+    .btn.prev { left: 10px; }
+    .btn.next { right: 10px; }
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes change-color {
+  0% {
+    background-color: darkslateblue;
+  }
+  33.33% {
+    background-color: pink;
+  }
+  66.67% {
+    background-color: darkcyan;
+  }
+  100% {
+    background-color: deepskyblue;
+  }
+  
+}
+
+  </style>
+</head>
+<body>
+    <div style="width: 75%; height: 550px; margin-top: 15px; margin-left: 120px; display: flex;" class="remain">
+        <div style="width: 400px; animation: change-color 10s infinite; height: 450px; border-radius: 200px; margin-left: 50px; margin-top: 60px;" class="color-changer">
+    </div>
+  <div style="width: 400px;height: 450px;  margin-left: 100px; margin-top: 80px;" class="tracker">
+    <div class="carousel" id="carousel">
+      <img style="height: 450px;" src="https://i.guim.co.uk/img/media/b87f83c8e1708c2b79d6f7cd98fb466d6c511005/0_608_2500_1500/master/2500.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=e5882f64f16cbec4c595fae29eb6eecd" alt="firstslide">
+      <img style="height: 450px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0v9_d7aFFEKP2766RmDM7ynekk-rueraLudhxB5OjNLW3UiTtFGjrMpPHweFGjcT1tnw&usqp=CAU" alt="secondslide">
+      <img style="height: 450px;" src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRZA2QrRgTBNvitANdmSBA5WluDf0xnqvBFLKsTAmSxM4LzqnD_M3OmDvHFOvN5_hi3TB-02s6q2FMEN2RfK41nCkTsMEae9cedkj2wtQ" alt="thirdslide">
+      <img style="height: 450px;"  src="https://i.pinimg.com/736x/ce/fc/13/cefc13ad7aa0f3bdab23d6d55fedfc10.jpg" alt="fourthslide">
+      <img style="height: 450px;"  src="https://i0.wp.com/rosieopolis.com/wp-content/uploads/2021/11/Falling-Into-Your-Smile-Drama.jpeg?resize=768%2C479&ssl=1" alt="fifthslide">
+    </div>
+    <button class="btn prev" onclick="prevImage()">&#10094;</button>
+    <button class="btn next" onclick="nextImage()">&#10095;</button>
+  </div>
+  </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const carousel = document.getElementById('carousel');
+    const totalSlides = carousel.children.length;
+    const imageWidth = 400; 
+
+    function showImage(index) {
+      carousel.style.transform = `translateX(-${index * imageWidth}px)`;
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      showImage(currentIndex);
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      showImage(currentIndex);
+    }
+
+   
+ 
+  </script>
+</body>
+</html>
